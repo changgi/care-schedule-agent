@@ -1,0 +1,247 @@
+{
+  "base": "https://changgi.github.io/care-schedule-agent",
+  "results": [
+    {
+      "ok": true,
+      "name": "단일 h1",
+      "detail": "h1=1"
+    },
+    {
+      "ok": true,
+      "name": "콘솔 오류 없음",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "코퍼스 32개 돌봄 시나리오 로드",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "초기 학습 규칙 3건 활성",
+      "detail": "3"
+    },
+    {
+      "ok": true,
+      "name": "시나리오 목록 32개",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "S21 일정 이벤트 카드 4건",
+      "detail": "4"
+    },
+    {
+      "ok": true,
+      "name": "기본 S21: 알림 3 + 조용히 통과 1",
+      "detail": "4"
+    },
+    {
+      "ok": true,
+      "name": "S21 알림 카드 3건",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "알림 카드에 일정 시간 겹침",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "알림 카드에 판단 갈림(선택 동행·전화 동행)",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "알림 카드마다 재조율 계획 표시",
+      "detail": "3"
+    },
+    {
+      "ok": true,
+      "name": "재조율 계획마다 확인 방법 표시",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "겹침 이동 제안 시각 계산 표시(09:40)",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "승인하면 승인한 재조율 계획 목록으로 이동",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "승인 카드에 재조율 계획이 함께 남는다",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "승인 후 남은 알림 2건",
+      "detail": "2"
+    },
+    {
+      "ok": true,
+      "name": "S21 남은 판단 갈림 1건(선택 동행·전화 동행)",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "S21 거절 → 회귀시험 통과 · 규칙 활성화",
+      "detail": "과거 32개 돌봄 일정 시나리오 회귀시험 — 오탐 1 → 0 (-1) · 미탐 0 · 오탐 1건 감소"
+    },
+    {
+      "ok": true,
+      "name": "활성화 후 판단 갈림 0건",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "조용히 내려간 카드에 학습 규칙 R-5 표시",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "S13 알림 1건(관절약 소진 임박)",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "S13 거절 → 미탐 발생으로 규칙 차단",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "차단 사유에 놓친 긴급 알림 표시",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "재생 타임라인 9단계",
+      "detail": "9"
+    },
+    {
+      "ok": true,
+      "name": "6번째 단계(런북 매칭) 스테이지 표시",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "다음 단계(classify_event) 이동",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "규칙 화면: 활성 R-1·R-2·R-3·R-5 + 차단 R-4·R-6",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "활성 규칙 4건",
+      "detail": "4"
+    },
+    {
+      "ok": true,
+      "name": "차단 후보 2건",
+      "detail": "2"
+    },
+    {
+      "ok": true,
+      "name": "스크립트 학습 기록 4건",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "벤치마크 표: F1 0.981 vs 0.347",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "벤치마크 비교표 3개 시스템",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "작동 방식 카드 5개",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "파이프라인 9단계 + 읽는 법 5줄",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "390px 가로 넘침 없음",
+      "detail": "{\"sw\": 390, \"cw\": 390}"
+    },
+    {
+      "ok": true,
+      "name": "1440px 가로 넘침 없음",
+      "detail": "{\"sw\": 1440, \"cw\": 1440}"
+    },
+    {
+      "ok": true,
+      "name": "기본 테마 dark",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "테마 버튼 → light 전환",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "라이트 테마 배경색 적용",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "테마 버튼 → dark 복귀",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "언어 버튼 → html lang=en",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "영문 전환: h1 영문 표시",
+      "detail": "Only what needs rescheduling — everything else s"
+    },
+    {
+      "ok": true,
+      "name": "영문 전환: 내비 영문 표시",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "영문 전환: 결과 영역 영문 라벨",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "EN 화면 한글 비율 5% 미만",
+      "detail": "ratio=0.004"
+    },
+    {
+      "ok": true,
+      "name": "KO 복귀: h1 국문 복원",
+      "detail": "일정이 엉킬 것만 알려 드립니다, 나머지는 "
+    },
+    {
+      "ok": true,
+      "name": "전체 흐름 콘솔 오류 없음",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "초기화 후 학습 규칙 3건으로 복귀",
+      "detail": ""
+    }
+  ],
+  "passed": 48,
+  "total": 48
+}

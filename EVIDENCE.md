@@ -14,12 +14,12 @@
 | 반복 | 7회 × 32개 = 224회/시스템 (총 672회) | `reports/benchmark.json` → `systems.*.perRun` |
 | 지연 (시나리오 1건) | 학습 후 중앙 0.05ms · p95 0.14ms · 평균 0.080ms ± 0.265ms | `reports/benchmark.json` → `systems.agentLearned.latencyMs` |
 | 거절 → 규칙 → 회귀시험 | 스크립트 4건: R-1·R-2·R-3 활성(오탐 5→1, 미탐 0) · R-4 차단(미탐 1) | `reports/benchmark.json` → `learning.episodes` |
-| 화면 E2E | Chromium **48 / 48** 로컬 (라이브는 배포 후 갱신) | `docs/screenshots/e2e-results.json` |
+| 화면 E2E | Chromium **48 / 48** 로컬 · **48 / 48** 라이브(GitHub Pages) | `docs/screenshots/e2e-results.json` · `e2e-results-live.json` |
 | 단위 시험 | **90 / 90** (node:test, 4파일) | `npm test` |
 | 문서 수치 대조 | **58 / 58** (어긋남 0) | `scripts/verify_doc_sync.py --gate` |
 | `agentic-repo-standard` | lint **100.0 / 100** (RS-1~10 PASS) · run **PASS** (checks 7/7, 기동 **239ms** / 한도 1500) | `docs/verify-report.json` · `.verify/lint.json` |
 | `slop_scan.py` | 파일 12 · **fail 0 · warn 0 · info 0** | `design-md/scripts/slop_scan.py check --path . --gate` |
-| `audit_ui_craft.py` | **100.0 A+** · core 6/6 · extended 9/9 · gate failed 0 · warned 0 · strict pass · `--live`(mob_390_live·tap_44_live·en_switch_live) 모두 pass | `docs/ui-craft-local.json` |
+| `audit_ui_craft.py` | **100.0 A+** · core 6/6 · extended 9/9 · gate failed 0 · warned 0 · strict pass · `--live`(mob_390_live·tap_44_live·en_switch_live) 로컬·라이브 모두 pass | `docs/ui-craft-local.json` · `docs/ui-craft-live.json` |
 
 ## 2. 재현 명령과 실제 출력
 
@@ -124,3 +124,15 @@ PASS  learning: 3 accepted, 1 blocked
 - **자동 실행 없음**: 승인은 실행 목록에 담기만 한다. 병원·캘린더·약국 연동은 이 제품 범위 밖이다.
 - **화면 E2E는 레시피 필수 아님**: Chromium 이 없는 CI 에서도 `run` 이 통과해야 하므로 E2E 는 로컬·라이브에서 따로 48/48 을 확인한다.
 - **`ci_p90_minutes`**: 관문이 직접 잴 수 없어 N/A 로 남겼다(통과로 세지 않음).
+
+## 7. 배포 · CI · 라이브 검증
+
+- **저장소**: https://github.com/changgi/care-schedule-agent (public, MIT)
+- **라이브**: https://changgi.github.io/care-schedule-agent/ — HTTP **200**, 17,038 B (GitHub Pages `main` / `/ (root)`)
+- **커밋**: `376ca3e` v1.0.0 — 다정이 care-schedule-agent (타산지석 10호)(54파일, 워크플로 제외) → `8ff45f0` Add CI workflow for testing and validation(`.github/workflows/ci.yml`, 65줄 — 로컬 사본 `ci/github-workflows/ci.yml` 과 같은 내용) → 라이브 E2E·ui-craft 실측 결과 추가 커밋
+- **CI**: GitHub Actions `success` — run **`51797209162`** (`8ff45f0`, 시험·벤치마크 게이트·문서 대조 잡 7초 · 11스텝) — https://github.com/changgi/care-schedule-agent/actions/runs/51797209162
+- **Pages build**: run `51797050958` (`376ca3e`) · `51797206570` (`8ff45f0`) 모두 success
+- **라이브 E2E**: `python3 tests/e2e_ui.py --base https://changgi.github.io/care-schedule-agent --json docs/screenshots/e2e-results-live.json` → **48 / 48 통과** (테마·KO/EN·EN 화면 한글 비율 0.004 포함)
+- **라이브 ui-craft**: `audit_ui_craft.py --url https://changgi.github.io/care-schedule-agent/ --live --gate --json docs/ui-craft-live.json` → **100.0 A+** · core 6/6 · extended 9/9 · gate failed 0 · mob_390_live pass(390px 넘침 0) · tap_44_live pass(44px 미만 0개) · en_switch_live pass(ko 0.906 → en 0.001) · `docs/ui-craft-live.json`
+- GitHub App 권한 제한(`403 createRepository`, Pages API `403`)으로 저장소 생성·Pages 활성화·워크플로 커밋은 메인 에이전트가 브라우저로 처리했다(만든 것은 빈 저장소, Pages 설정 `main` / `/ (root)`, 웹 편집기 워크플로 커밋 1건).
+
