@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<script id="prefs-boot">
+(function(){try{var d=document.documentElement;var t=localStorage.getItem('care-schedule-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}d.setAttribute('data-theme',t);var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('care-schedule-lang')||'ko';if(l!=='en')l='ko';d.setAttribute('lang',l);d.setAttribute('data-lang',l);}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>다정이 — Care Schedule Agent</title>
+<meta name="description" content="진료·검사·복약·이동·동행·약국 수령이 물린 하루 돌봄 일정에서 실제로 재조율이 필요한 일정 충돌·금식 위반·약 소진·이동 부족·동행 공백·약국 마감만 연쇄 재조율 계획과 함께 알리고, 여유 충분·이미 조정된 예약·리필 예약·대체 동행은 조용히 통과시키는 돌봄 일정 에이전트." />
+<meta name="theme-color" content="#101418" />
+<link rel="canonical" href="https://changgi.github.io/care-schedule-agent/" />
+<meta property="og:title" content="다정이 — Care Schedule Agent" />
+<meta property="og:description" content="일정이 엉킬 것만 알려 드립니다. 거절 이유는 규칙이 되고, 과거 32개 돌봄 일정 시나리오 회귀시험을 통과해야만 활성화됩니다." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://changgi.github.io/care-schedule-agent/" />
+<meta property="og:image" content="https://changgi.github.io/care-schedule-agent/docs/screenshots/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:site_name" content="다정이 — Care Schedule Agent" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="다정이 — Care Schedule Agent" />
+<meta name="twitter:description" content="진료·검사·복약·이동·동행·약국 수령이 물린 하루 돌봄 일정에서 실제 재조율이 필요한 신호만 연쇄 재조율 계획과 함께 알림. 나머지는 조용히 통과. 거절은 규칙이 되고 회귀시험을 통과해야 살아남습니다." />
+<meta name="twitter:image" content="https://changgi.github.io/care-schedule-agent/docs/screenshots/og-cover.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238fd3d0'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='19' fill='%23091d22'%3ED%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./app/styles.css" />
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#triage" aria-label="다정이 홈">
+      <span class="mark" aria-hidden="true">D</span>
+      <span class="name">다정이</span>
+      <span class="sub">Care Schedule Agent</span>
+    </a>
+    <nav class="nav" aria-label="화면 이동">
+      <a href="#triage" data-view-link="triage" data-i18n="nav.triage">일정 점검</a>
+      <a href="#replay" data-view-link="replay" data-i18n="nav.replay">재생</a>
+      <a href="#rules" data-view-link="rules" data-i18n="nav.rules">규칙</a>
+      <a href="#benchmark" data-view-link="benchmark" data-i18n="nav.benchmark">벤치마크</a>
+      <a href="#how" data-view-link="how" data-i18n="nav.how">작동 방식</a>
+    </nav>
+    <div class="prefs">
+      <button class="pref-btn" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+      <button class="pref-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><span id="theme-icon" aria-hidden="true">L</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ── 일정 점검 ── -->
+  <section class="view" id="view-triage" aria-labelledby="h-triage">
+    <div class="hero">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow">타산지석 10호 · 진료·약·동행 일정 에이전트</span>
+        <h1 id="h-triage" data-i18n="hero.h1">일정이 엉킬 것만 알려 드립니다, 나머지는 조용히 지켜봅니다</h1>
+        <p class="lede" data-i18n="hero.lede">보호자·환자의 하루 일정을 <b>진료·검사·복약·이동·동행·약국 수령</b> 스냅샷으로 받아 <b>실제로 재조율이 필요한 일정 충돌·금식 위반·약 소진·이동 부족·동행 공백·약국 마감</b>만 연쇄 재조율 계획과 함께 올립니다. 여유가 충분한 일정·이미 조정된 예약·하루 지연 스파이크·리필 예약·대체 동행·단순 리마인드·비관련 일정·취소된 일정은 이유와 함께 <b>조용히 통과</b>시키고, 경계 이동 여유·가벼운 식사·하루 차이 약·선택 동행은 사람에게 묻습니다. 병원·캘린더를 <b>사람 승인 없이 바꾸지 않습니다</b>.</p>
+      </div>
+      <div class="stat-strip" id="hero-stats" aria-label="벤치마크 요약"></div>
+    </div>
+
+    <div class="workbench">
+      <aside>
+        <div class="panel-head tight">
+          <h2 class="h-sm" data-i18n="list.title">일정 시나리오 목록</h2>
+          <span class="note" id="scenario-count-note">32개</span>
+        </div>
+        <div class="scenario-list" id="scenario-list" role="group" aria-label="일정 시나리오 목록"></div>
+      </aside>
+
+      <div>
+        <div class="panel" id="scenario-panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="sc-title" class="h-md" data-i18n="panel.pick">일정 시나리오를 고르세요</h2>
+              <div class="note" id="sc-meta"></div>
+            </div>
+            <div class="actions" style="margin-top: 0">
+              <button class="btn accent" id="run-btn" type="button" data-i18n="btn.run">일정 점검 실행</button>
+              <button class="btn ghost" id="reset-state-btn" type="button" title="브라우저에 저장한 학습 규칙과 결정을 지우고 처음 상태로" data-i18n="btn.reset">학습 초기화</button>
+            </div>
+          </div>
+          <div id="sc-snapshot"></div>
+          <div id="sc-events"></div>
+        </div>
+
+        <div id="result-root" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 재생 ── -->
+  <section class="view" id="view-replay" aria-labelledby="h-replay" hidden>
+    <div class="panel-head mb-20">
+      <div>
+        <span class="eyebrow" data-i18n="replay.eyebrow">실행 기록 · Trace</span>
+        <h2 id="h-replay" class="h-lg" data-i18n="replay.h2">판단 과정을 한 단계씩 재생합니다</h2>
+        <p class="hint" id="replay-scenario-note"></p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="replay-play" type="button" data-i18n="btn.play">재생</button>
+        <button class="btn" id="replay-prev" type="button" data-i18n="btn.prev">이전</button>
+        <button class="btn" id="replay-next" type="button" data-i18n="btn.next">다음</button>
+      </div>
+    </div>
+    <div class="replay-wrap">
+      <div class="timeline">
+        <div class="replay-controls">
+          <input class="scrub" id="replay-scrub" type="range" min="0" max="8" value="0" aria-label="단계 위치" />
+          <span class="tl-ms" id="replay-pos">1 / 9</span>
+        </div>
+        <div id="timeline-list" role="list"></div>
+      </div>
+      <div class="replay-stage" id="replay-stage"></div>
+    </div>
+  </section>
+
+  <!-- ── 규칙 ── -->
+  <section class="view" id="view-rules" aria-labelledby="h-rules" hidden>
+    <div class="panel-head mb-20">
+      <div>
+        <span class="eyebrow" data-i18n="rules.eyebrow">거절 이유 → 규칙 → 회귀시험</span>
+        <h2 id="h-rules" class="h-lg" data-i18n="rules.h2">거절은 규칙이 되고, 회귀시험을 통과해야 살아남습니다</h2>
+        <p class="hint" data-i18n="rules.hint">알림을 거절하면 구조화된 규칙 후보가 만들어집니다. 과거 벤치마크 32개 돌봄 일정 시나리오 전체에 다시 돌려 <b>오탐은 줄고 미탐은 0건</b>일 때만 활성화합니다. 실제로 재조율이 필요한 긴급 알림을 놓치는 거절은 차단됩니다.</p>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="rules-reset-btn" type="button" data-i18n="btn.reset">학습 초기화</button>
+      </div>
+    </div>
+    <div class="section-title"><span data-i18n="rules.active">활성 규칙</span> <span class="count" id="active-count"></span></div>
+    <div id="active-rules"></div>
+    <div class="section-title"><span data-i18n="rules.blocked">차단된 후보</span> <span class="count" id="blocked-count"></span></div>
+    <div id="blocked-rules"></div>
+    <div class="section-title"><span data-i18n="rules.learning">학습 기록</span> <span class="count" data-i18n="rules.learningCount">스크립트 에피소드 4건</span></div>
+    <div id="learning-log"></div>
+    <div class="section-title"><span data-i18n="rules.decisions">사람의 결정 기록</span> <span class="count" id="decision-count"></span></div>
+    <div id="decision-log"></div>
+  </section>
+
+  <!-- ── 벤치마크 ── -->
+  <section class="view" id="view-benchmark" aria-labelledby="h-benchmark" hidden>
+    <div class="panel-head mb-20">
+      <div>
+        <span class="eyebrow" data-i18n="bench.eyebrow">단순 규칙 Baseline 대비 실측</span>
+        <h2 id="h-benchmark" class="h-lg" data-i18n="bench.h2">고정 임계치 봇과 무엇이 다른가</h2>
+        <p class="hint" id="bench-note"></p>
+      </div>
+    </div>
+    <div id="bench-root"></div>
+  </section>
+
+  <!-- ── 작동 방식 ── -->
+  <section class="view" id="view-how" aria-labelledby="h-how" hidden>
+    <div class="panel-head mb-20">
+      <div>
+        <span class="eyebrow" data-i18n="how.eyebrow">5대 필승 구조</span>
+        <h2 id="h-how" class="h-lg" data-i18n="how.h2">한 가지 수고만 덜어 줍니다</h2>
+        <p class="hint" data-i18n="how.hint">“진료 예약·검사·복약·동행·약국 수령이 서로 물린 하루 일정에서 하나가 밀리면 연쇄로 어긋나고, 사소한 리마인드 알림에 지쳐 진짜 금식 위반과 약 소진을 놓치는 일” — 이 한 가지 고통만 겨냥합니다.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step-card"><span class="n">01</span><h3 data-i18n="how.s1t">고통 1점</h3><p data-i18n="how.s1b">진료·검사·복약·이동·동행·약국 수령 스냅샷에서 <b>실제로 재조율이 필요한 여섯 가지 신호만</b> 연쇄 재조율 계획과 함께 알림. 병원·캘린더 자동 변경은 하지 않습니다.</p></div>
+      <div class="step-card"><span class="n">02</span><h3 data-i18n="how.s2t">Quiet vs Alert + HITL</h3><p data-i18n="how.s2b">여유 충분, 이미 조정된 예약, 하루 지연 스파이크, 리필 예약 도착, 대체 동행·이동 수단, 단순 리마인드, 비관련 일정, 취소, 금식 허용 약, 필요시·중단 약은 조용히 통과. 일정 겹침·이동 부족·금식 위반·약 소진·동행 공백·약국 마감만 재조율 계획과 함께 사람에게 승인/거절을 묻습니다.</p></div>
+      <div class="step-card"><span class="n">03</span><h3 data-i18n="how.s3t">거절 → 규칙 → 회귀시험</h3><p data-i18n="how.s3b">거절 사유를 규칙 후보로 만들고, 과거 32개 돌봄 일정 시나리오 전체로 미탐 0건·오탐 감소를 확인한 뒤에만 활성화합니다.</p></div>
+      <div class="step-card"><span class="n">04</span><h3 data-i18n="how.s4t">Baseline 실측 비교</h3><p data-i18n="how.s4b">겹침 15분 이상·이동 후 여유 15분 미만·식사 후 8시간 미만 검사·약 잔여 5일 미만·동행 미확정·약국 여유 30분 미만이면 경고하는 고정 임계치 봇과 같은 코퍼스에서 정밀도·재현율·F1·오알람률(불필요한 알림률)·지연을 7회 반복 측정했습니다.</p></div>
+      <div class="step-card"><span class="n">05</span><h3 data-i18n="how.s5t">Trace + Replay</h3><p data-i18n="how.s5b">일정 스냅샷 정규화부터 HITL 재조율 승인 요청까지 9단계 상태 머신 전이와 도구 호출을 타임라인으로 재생합니다.</p></div>
+    </div>
+    <div class="two-col" style="margin-top: 20px">
+      <div class="panel">
+        <h2 style="font-size: 20px; margin-bottom: 12px" data-i18n="how.pipe">판단 파이프라인 9단계 (상태 머신)</h2>
+        <ul class="kv">
+          <li><span class="k">1 normalize_snapshot</span><span data-i18n="how.p1">돌봄 일정 스냅샷 정규화 — 날짜·장소·일정 이벤트 (ingested → normalized)</span></li>
+          <li><span class="k">2 parse_events</span><span data-i18n="how.p2">일정 항목 → 유형별 파싱 — 진료·이동·금식·복약·동행·약국 수령</span></li>
+          <li><span class="k">3 match_monitors</span><span data-i18n="how.p3">일정 항목 ↔ 감시 규칙·임계 매칭 (M1–M6)</span></li>
+          <li><span class="k">4 extract_signals</span><span data-i18n="how.p4">겹침·이동 여유·금식 창·약 잔여·동행 공백·약국 여유·문맥(취소·조정·스파이크·예약)</span></li>
+          <li><span class="k">5 assess_risk</span><span data-i18n="how.p5">재조율 시급도·심각도 평가 (높음·중간·없음)</span></li>
+          <li><span class="k">6 match_runbook</span><span data-i18n="how.p6">런북 Q1–Q10(조용히 통과) · W1–W6(알림) · G1(판단 갈림) 매칭</span></li>
+          <li><span class="k">7 classify_event</span><span data-i18n="how.p7">Quiet(조용히 통과) vs Alert(알림) vs 판단 갈림 분류</span></li>
+          <li><span class="k">8 apply_policy</span><span data-i18n="how.p8">학습 규칙으로 알림을 조용히 통과로 내리기</span></li>
+          <li><span class="k">9 escalate_hitl</span><span data-i18n="how.p9">남은 알림을 연쇄 재조율 계획(변경 전/후 시간·공백 메우기·확인 방법)과 함께 사람 승인 요청(HITL)으로 올리기</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2 style="font-size: 20px; margin-bottom: 12px" data-i18n="how.read">읽는 법 · 한계</h2>
+        <ul class="kv">
+          <li><span class="k" data-i18n="how.k1">조용히 통과</span><span data-i18n="how.v1">여유 충분, 이미 조정된 예약, 하루 지연 스파이크, 리필·배송이 소진 전 도착, 대체 동행·이동 수단·다른 약국·비대면, 단순 리마인드, 비관련·개인 일정, 취소·연기, 금식 중 허용 약, 필요시·중단 약</span></li>
+          <li><span class="k" data-i18n="how.k2">알림</span><span data-i18n="how.v2">일정 시간 겹침, 이동 시간 부족, 금식 위반, 약 소진 임박, 동행 공백, 약국 수령 시간 초과 — 실제로 재조율이 필요한 경우만</span></li>
+          <li><span class="k" data-i18n="how.k3">판단 갈림</span><span data-i18n="how.v3">경계 이동 여유 부족, 금식 경계(가벼운 식사·경계 시각), 약 여분 경계(하루 차이), 선택 동행·전화 동행 — 런북 밖이라 지우지 않고 사람에게 묻습니다. 거절하면 규칙이 됩니다.</span></li>
+          <li><span class="k" data-i18n="how.k4">의도적으로 안 하는 것</span><span data-i18n="how.v4">병원 예약 변경·캘린더 자동 수정·약국 자동 주문·동행자 자동 배정. 재조율 계획과 확인 방법만 제시하고, 실행은 사람이 승인합니다.</span></li>
+          <li><span class="k" data-i18n="how.k5">한계</span><span data-i18n="how.v5">정규화된 하루 돌봄 일정 스냅샷(일정 이벤트) 기준이라 병원·약국 API에서 직접 수집하지는 않습니다. 진료 판단·처방 변경은 하지 않으며, 코퍼스의 환자·기관·약·수치는 모두 예시용 가상 데이터입니다. 모든 판단은 결정적으로 재현되고 외부 LLM을 부르지 않습니다.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span data-i18n="footer.note">다정이 · Care Schedule Agent — 2026 LangChain Personal Agent Hackathon 타산지석 10호. 브라우저 안에서 결정적으로 실행됩니다(서버·외부 호출 없음). 코퍼스는 예시용 가상 돌봄 일정 데이터입니다.</span>
+    <span><a href="https://github.com/changgi/care-schedule-agent">GitHub</a> · <a href="./BENCHMARK_REPORT.md">BENCHMARK_REPORT.md</a></span>
+  </div>
+</footer>
+
+<script type="module" src="./app/app.js"></script>
+</body>
+</html>

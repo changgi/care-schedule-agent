@@ -1,0 +1,16 @@
+{
+  "name": "care-schedule-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "진료·검사·복약·이동·동행·약국 수령이 물린 하루 돌봄 일정에서 실제로 재조율이 필요한 충돌·금식 위반·약 소진·이동 부족·동행 공백·약국 마감만 연쇄 재조율 계획과 함께 알리고, 여유 충분·이미 조정된 예약·일시 지연·리필 예약·대체 수단·리마인드·비관련·취소·허용 약은 조용히 통과시키는 돌봄 일정 에이전트",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/benchmark.mjs",
+    "bench:gate": "node scripts/benchmark.mjs --gate"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

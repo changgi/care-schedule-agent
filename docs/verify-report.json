@@ -1,0 +1,116 @@
+{
+  "schema": "verify-report.v1",
+  "project": "/workspace/repos/care-schedule-agent",
+  "name": "care-schedule-agent",
+  "stack": "other",
+  "started_at": "2026-12-25T23:04:21",
+  "build": [
+    {
+      "command": "node --check engine/triage.js && node --check engine/policy.js && node --check engine/baseline.js && node --check app/app.js && node --check app/i18n.js && node --check server/server.mjs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.638,
+      "timed_out": false,
+      "ok": true
+    }
+  ],
+  "launch": {
+    "command": "HOST=127.0.0.1 PORT=8787 node server/server.mjs",
+    "health_url": "http://127.0.0.1:8787/api/health",
+    "ready": true,
+    "ready_ms": 239,
+    "last_error": null
+  },
+  "checks": [
+    {
+      "command": "curl -s http://127.0.0.1:8787/api/health",
+      "exit_code": 0,
+      "stdout": "{\"ok\":true,\"service\":\"care-schedule-agent\",\"version\":\"1.0.0\",\"scenarios\":32,\"activeRules\":3}",
+      "stderr": "",
+      "seconds": 0.035,
+      "timed_out": false,
+      "name": "health-ok",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.011,
+      "timed_out": false,
+      "name": "index-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/app/app.js",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.01,
+      "timed_out": false,
+      "name": "app-js-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s http://127.0.0.1:8787/api/scenarios | head -c 40",
+      "exit_code": 0,
+      "stdout": "{\"count\":32,\"scenarios\":[{\"id\":\"S01\",\"ti",
+      "stderr": "",
+      "seconds": 0.016,
+      "timed_out": false,
+      "name": "scenarios-api",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "stdout": " 마감까지 여유 5분 부족(W6), 리필 예약(Q4)\nok 63 - S17 — 약국 마감까지 여유 5분 부족(W6), 리필 예약(Q4)\n  ---\n  duration_ms: 0.18573\n  ...\n# Subtest: S18 — 약국 마감 10분 전 종료·수령 불가(W6), 이미 조정(Q2)\nok 64 - S18 — 약국 마감 10분 전 종료·수령 불가(W6), 이미 조정(Q2)\n  ---\n  duration_ms: 0.192981\n  ...\n# Subtest: S19 — 거동 불편·약국 수령 25분 부족(W6)\nok 65 - S19 — 거동 불편·약국 수령 25분 부족(W6)\n  ---\n  duration_ms: 0.183\n  ...\n# Subtest: S20 복합 — 이동 부족(W2) + 관절약 부족(W4)\nok 66 - S20 복합 — 이동 부족(W2) + 관절약 부족(W4)\n  ---\n  duration_ms: 0.21144\n  ...\n# Subtest: S21 복합(기본) — 긴급 2건 + 선택 동행 판단 갈림 1건 + 정상 이동 1건\nok 67 - S21 복합(기본) — 긴급 2건 + 선택 동행 판단 갈림 1건 + 정상 이동 1건\n  ---\n  duration_ms: 0.27766\n  ...\n# Subtest: S21 — 알림마다 재조율 계획·확인 방법이 붙고, 상태 경로와 trace 9단계를 남긴다\nok 68 - S21 — 알림마다 재조율 계획·확인 방법이 붙고, 상태 경로와 trace 9단계를 남긴다\n  ---\n  duration_ms: 0.37243\n  ...\n# Subtest: S21 — 이벤트마다 재조율 동작 이름이 알림 유형과 맞는다\nok 69 - S21 — 이벤트마다 재조율 동작 이름이 알림 유형과 맞는다\n  ---\n  duration_ms: 0.746331\n  ...\n# Subtest: S22 복합 — 이동(W2) + 동행(W5) + 약국 마감(W6) 세 건\nok 70 - S22 복합 — 이동(W2) + 동행(W5) + 약국 마감(W6) 세 건\n  ---\n  duration_ms: 0.27376\n  ...\n# Subtest: S23 조용한 날 — Q1·Q4·Q5·Q9 로 4건 모두 조용히\nok 71 - S23 조용한 날 — Q1·Q4·Q5·Q9 로 4건 모두 조용히\n  ---\n  duration_ms: 0.21271\n  ...\n# Subtest: S24 — 취소(Q8)·리마인드(Q6)·비관련(Q7)·중단 약(Q10) 모두 조용히\nok 72 - S24 — 취소(Q8)·리마인드(Q6)·비관련(Q7)·중단 약(Q10) 모두 조용히\n  ---\n  duration_ms: 0.18942\n  ...\n# Subtest: S25 — 대체 동행·다른 약국·다음 진료 처방·비대면 모두 조용히(Q5/Q4)\nok 73 - S25 — 대체 동행·다른 약국·다음 진료 처방·비대면 모두 조용히(Q5/Q4)\n  ---\n  duration_ms: 0.193451\n  ...\n# Subtest: S26 — 일시 스파이크(Q3)·이미 조정(Q2)·약국 배송(Q4)·취소(Q8) 모두 조용히\nok 74 - S26 — 일시 스파이크(Q3)·이미 조정(Q2)·약국 배송(Q4)·취소(Q8) 모두 조용히\n  ---\n  duration_ms: 0.19323\n  ...\n# Subtest: S27 — 모든 여유가 충분(Q1) 4건\nok 75 - S27 — 모든 여유가 충분(Q1) 4건\n  ---\n  duration_ms: 0.19021\n  ...\n# Subtest: S28 — 대체 동행(Q5)·비관련(Q7)·필요시 약(Q10)·리마인드(Q6)\nok 76 - S28 — 대체 동행(Q5)·비관련(Q7)·필요시 약(Q10)·리마인드(Q6)\n  ---\n  duration_ms: 0.18671\n  ...\n# Subtest: S29 경계 이동 여유 — 판단 갈림 borderline_travel(G1)\nok 77 - S29 경계 이동 여유 — 판단 갈림 borderline_travel(G1)\n  ---\n  duration_ms: 0.807391\n  ...\n# Subtest: S30 경계 이동 여유 — 판단 갈림 borderline_travel(G1)\nok 78 - S30 경계 이동 여유 — 판단 갈림 borderline_travel(G1)\n  ---\n  duration_ms: 0.17878\n  ...\n# Subtest: S31 가벼운 식사 — 판단 갈림 borderline_fasting(G1)\nok 79 - S31 가벼운 식사 — 판단 갈림 borderline_fasting(G1)\n  ---\n  duration_ms: 0.17526\n  ...\n# Subtest: S32 약 여분 하루 차이 — 판단 갈림 borderline_refill(G1)\nok 80 - S32 약 여분 하루 차이 — 판단 갈림 borderline_refill(G1)\n  ---\n  duration_ms: 0.1659\n  ...\n# Subtest: ad hoc — 금식 창 밖 식사는 충분(Q1), 경계 시각(30분 미만)은 판단 갈림(G1)\nok 81 - ad hoc — 금식 창 밖 식사는 충분(Q1), 경계 시각(30분 미만)은 판단 갈림(G1)\n  ---\n  duration_ms: 0.20937\n  ...\n# Subtest: ad hoc — 비대면 예약으로 겹침을 대체하면 조용히(Q5)\nok 82 - ad hoc — 비대면 예약으로 겹침을 대체하면 조용히(Q5)\n  ---\n  duration_ms: 0.14742\n  ...\n# Subtest: 전체 코퍼스 — 에이전트 기본 규칙으로 정답 긴급 알림 26건을 모두 잡는다(미탐 0)\nok 83 - 전체 코퍼스 — 에이전트 기본 규칙으로 정답 긴급 알림 26건을 모두 잡는다(미탐 0)\n  ---\n  duration_ms: 4.139853\n  ...\n# Subtest: ruleMatches — 판단 갈림 분류 규칙과 exact 규칙의 범위를 구분한다\nok 84 - ruleMatches — 판단 갈림 분류 규칙과 exact 규칙의 범위를 구분한다\n  ---\n  duration_ms: 0.321561\n  ...\n# Subtest: classifyEvent — 취소·비관련·리마인드·조정 상태는 유형과 무관하게 먼저 조용히\nok 85 - classifyEvent — 취소·비관련·리마인드·조정 상태는 유형과 무관하게 먼저 조용히\n  ---\n  duration_ms: 0.09821\n  ...\n# Subtest: trace — 각 단계는 seq·tool·label·detail·data·ms 를 가진다\nok 86 - trace — 각 단계는 seq·tool·label·detail·data·ms 를 가진다\n  ---\n  duration_ms: 0.28546\n  ...\n# Subtest: English — opts.lang=en 이면 상세 문장·제목·제안 조치·조용히 사유가 영문\nok 87 - English — opts.lang=en 이면 상세 문장·제목·제안 조치·조용히 사유가 영문\n  ---\n  duration_ms: 0.33328\n  ...\n# Subtest: English — 판단 갈림 제목·설명도 영문이고 판정은 한국어 결과와 같다\nok 88 - English — 판단 갈림 제목·설명도 영문이고 판정은 한국어 결과와 같다\n  ---\n  duration_ms: 0.33845\n  ...\n# Subtest: English — 영어 상세·제안 문장에 한국어 일정 이름이 남지 않는다\nok 89 - English — 영어 상세·제안 문장에 한국어 일정 이름이 남지 않는다\n  ---\n  duration_ms: 6.511765\n  ...\n# Subtest: English — 학습 규칙 reasonTextEn 이 조용히 사유에 쓰인다\nok 90 - English — 학습 규칙 reasonTextEn 이 조용히 사유에 쓰인다\n  ---\n  duration_ms: 19.481934\n  ...\n1..90\n# tests 90\n# suites 0\n# pass 90\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 560.019971\n",
+      "stderr": "",
+      "seconds": 1.003,
+      "timed_out": false,
+      "name": "unit-tests",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "node scripts/benchmark.mjs --gate --no-write",
+      "exit_code": 0,
+      "stdout": "\nbenchmark repeat 7 (--no-write: reports/ 그대로)\nPASS  agentLearned recall == 1\nPASS  agentLearned precision >= 0.95\nPASS  agentLearned F1 > baseline F1 + 0.25\nPASS  agentLearned F1 > agentBase F1 (학습 효과)\nPASS  baseline has misses (baseline < agent)\nPASS  learning: 3 accepted, 1 blocked\n",
+      "stderr": "",
+      "seconds": 0.13,
+      "timed_out": false,
+      "name": "benchmark-gate",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "exit_code": 0,
+      "stdout": "문서-수치 대조: 58/58 통과 · 어긋남 0\n",
+      "stderr": "",
+      "seconds": 0.036,
+      "timed_out": false,
+      "name": "doc-sync",
+      "ok": true,
+      "why": "ok"
+    }
+  ],
+  "budgets": {
+    "ready_ms": {
+      "limit": 1500,
+      "measured": 239,
+      "ok": true
+    }
+  },
+  "unmeasured_budgets": [
+    "ci_p90_minutes"
+  ],
+  "verdict": "PASS",
+  "seconds": 2.12
+}
